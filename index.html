@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story</title>
+<style>
+body {
+  margin: 0;
+  background: #0b0b0b;
+  color: #f2f2f2;
+  font-family: Georgia, serif;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.container {
+  max-width: 700px;
+  margin: auto;
+  padding: 60px 20px;
+  display: none; /* pages cachées par défaut */
+}
+
+.page-visible {
+  display: block;
+}
+
+h1 {
+  font-weight: normal;
+  margin-bottom: 30px;
+}
+
+p {
+  font-size: 18px;
+  margin: 20px 0;
+}
+
+.image {
+  margin: 30px 0;
+}
+
+.image img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+button {
+  padding: 14px 20px;
+  margin: 20px 0;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #666;
+  background: transparent;
+  color: #f2f2f2;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1a1a1a;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: none;
+  margin-bottom: 15px;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE D'ENTRÉE -->
+<div class="container page-visible" id="login">
+  <h1>Welcome</h1>
+  <p>This place is private. It holds memories, truths, and love.</p>
+  <p>Every word here was written for you.</p>
+  <p>One day, maybe our children will see this, and they will know how much love can survive distance, time, and everything in between.</p>
+  <p>Enter the password and step into our story.</p>
+  <input type="password" id="password" placeholder="Enter the password">
+  <button onclick="checkPassword()">Enter</button>
+</div>
+
+<!-- PAGE 1 : OUR STORY -->
+<div class="container" id="page1" style="
+     background-image: url('image01.jpeg'); 
+     background-size: cover; 
+     background-position: center; 
+     background-repeat: no-repeat;">
+  <h1>Our Story</h1>
+  <p>We met through screens, through repetition, through a quiet intuition that refused to ignore your presence.</p>
+  <p>I always saw you in my suggestions and wondered: what if one day you reach out? And one month later, you did.</p>
+  <p>Since November 2024, distance has never erased certainty. Every message, every call built a connection I never want to let go of.</p>
+  <p>Even though we are far apart, my heart has never felt closer to yours.</p>
+  <div class="image"><img src="image1.jpg" alt="Our Story Image"></div>
+  <button onclick="nextPage(1)">Next</button>
+</div>
+
+<!-- PAGE 2 : WHO YOU ARE -->
+<div class="container" id="page2">
+  <h1>Who You Are</h1>
+  <p>Born in Budapest, raised in Syria, Latakia shaped your roots. Your family comes from Bkerrama, Qerdaha.</p>
+  <p>Your studies built your mind: Tishreen University, Aleppo University, Doctorate in International Economic Relations in 2020.</p>
+  <p>You are knowledge, certainty, a living dictionary. Yet behind the strength is a child: sensitive, emotional, human.</p>
+  <p>Even in your pride and hardness, I see your heart. I see the love you sometimes hide.</p>
+  <div class="image"><img src="image2.jpg" alt="Who You Are Image"></div>
+  <button onclick="nextPage(2)">Next</button>
+</div>
+
+<!-- PAGE 3 : THE NIGHT THAT CHANGED EVERYTHING -->
+<div class="container" id="page3">
+  <h1>The Night That Changed Everything</h1>
+  <p>The New Year’s night, 31 January 2025, is etched in my memory forever.</p>
+  <p>Your voice changed. Your usual control broke. Your ego stepped aside, revealing vulnerability I had never seen.</p>
+  <p>I saw tears where strength usually lives. And I knew then that love could break through walls, even yours.</p>
+  <p>I cried too, not from sadness, but from the beauty of this rare, tender honesty.</p>
+  <p>That night showed me you in your entirety: a man strong, yet capable of softness, a child behind the armor.</p>
+  <div class="image"><img src="image3.jpg" alt="Night Image"></div>
+  <button onclick="nextPage(3)">Next</button>
+</div>
+
+<!-- PAGE 4 : LETTER OF PROMISES -->
+<div class="container" id="page4">
+  <h1>Letter of Promises</h1>
+  <p>I am choosing you, despite distance, despite difficulty, despite all the moments that hurt.</p>
+  <p>I sacrifice comfort, certainty, ease. I sacrifice for love, for us, for our future.</p>
+  <p>I promise to keep you close in my heart, to fight for us, to nurture the bond we have.</p>
+  <p>This is my choice, my truth, my love. I will love you, protect you, and honor us forever.</p>
+  <div class="image"><img src="image4.jpg" alt="Promises Image"></div>
+  <button onclick="nextPage(4)">Next</button>
+</div>
+
+<!-- PAGE 5 : LETTERS LOCKED IN TIME -->
+<div class="container" id="page5">
+  <h1>Letters Locked in Time</h1>
+
+  <button onclick="openLetter('may22')">Letter – May 22, 2026</button>
+  <div id="may22" class="hidden">
+    <p>Today, I turned 22.</p>
+    <p>Growing older no longer scares me, because I am growing with you in my heart.</p>
+    <p>I love the idea of becoming older with you, changing, learning, deepening every day.</p>
+    <p>Today, I turned 22. And I choose you.</p>
+  </div>
+
+  <button onclick="openLetter('dec26')">Letter – December 26, 2026</button>
+  <div id="dec26" class="hidden">
+    <p>Today, you are getting older, but inside you remains the child I know and love.</p>
+    <p>I love your contradictions, your strength, your softness.</p>
+    <p>Happy birthday, my love. I will see you the same way, always.</p>
+  </div>
+
+  <button onclick="openLetter('dec31')">Letter – December 31, 2026</button>
+  <div id="dec31" class="hidden">
+    <p>The year ends tonight.</p>
+    <p>If you are reading this, know that I am here in every word, every promise.</p>
+    <p>Love survives time, distance, and all challenges. I will always choose you.</p>
+  </div>
+</div>
+
+<script>
+// MOT DE PASSE
+function checkPassword() {
+  const pwd = document.getElementById("password").value;
+  if (pwd === "لينا الشخاخه يحبها ابن القرداحة") {
+    document.getElementById("login").classList.remove("page-visible");
+    document.getElementById("page1").classList.add("page-visible");
+  } else {
+    alert("Wrong password");
+  }
+}
+
+// NAVIGATION PAGES INDÉPENDANTES
+function nextPage(current) {
+  document.getElementById('page' + current).classList.remove("page-visible");
+  document.getElementById('page' + (current + 1)).classList.add("page-visible");
+}
+
+// LETTRES VERROUILLÉES PAR DATE
+function openLetter(id) {
+  const dates = {
+    may22: new Date("2026-05-22T00:00:00"),
+    dec26: new Date("2026-12-26T00:00:00"),
+    dec31: new Date("2026-12-31T00:00:00")
+  };
+  const now = new Date();
+  if (now >= dates[id]) {
+    document.getElementById(id).classList.toggle("hidden");
+  } else {
+    alert("This letter is not ready to be opened yet.");
+  }
+}
+</script>
+
+</body>
+</html>
